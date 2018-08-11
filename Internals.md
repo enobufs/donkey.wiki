@@ -2,12 +2,14 @@
 ### manage.py
 ```
                               <<interface>>
-+------------+  1         *  +-------------+
-| v: Vehicle |<>-------------+    :Part    |
-+------------+               +-------------+
-                             |+ run()      |
-                             |+ shutdown() |
-                             +-------------+
++---------------+  1      *  +-------------+
+|  v :Vehicle   |<>----------+    :Part    |
++---------------+            +-------------+
+|+ add()        |            |+ run()      |
+|+ start()      |            |+ shutdown() |
+|+ update_parts |            +-------------+
+|+ stop()       |
++---------------+
 ```
 
 These are the parts used in the manage.py genereated with donkey2 template.
