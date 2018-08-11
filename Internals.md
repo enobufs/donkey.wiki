@@ -1,38 +1,27 @@
 ## Class Diagram
 ### manage.py
 ```
-+------------+
-| v: Vehicle |
-+------------+
-      ^
-add() |         +---------------------+
-      +---------+ clock:Timestamp     |
-      |         +---------------------+
-      |         +---------------------+
-      +---------+ cam:PiCamera        |
-      |         +---------------------+
-      |         +-----------------------------+
-      +---------+ contoller:JoystickContrller |
-      |         +-----------------------------+
-      |         +----------------------------+
-      +---------+ plot_condition_part:Lambda |
-      |         +----------------------------+
-      |         +---------------------+
-      +---------+ kl:KerasCategorical |
-      |         +---------------------+
-      |         +-------------------------+
-      +---------+ drive_mode_part:Labmbda |
-      |         +-------------------------+
-      |         +----------------------+
-      +---------+ steering:PWMSteering |
-      |         +----------------------+
-      |         +----------------------+
-      +---------+ throttle:PWMThrottle |
-      |         +----------------------+
-      |         +---------------------+
-      +---------+ tub:TubWriter       |
-                +---------------------+
+                              <<interface>>
++------------+  1         *  +-------------+
+| v: Vehicle |<>-------------+    :Part    |
++------------+               +-------------+
+                             |+ run()      |
+                             |+ shutdown() |
+                             +-------------+
+
 ```
+These are the parts used in the manage.py genereated with donkey2 template.
+* clock:Timestamp
+* cam:PiCamera
+* contoller:JoystickContrller
+* plot_condition_part:Lambda(pilot_condition)
+* kl:KerasCategorical
+* drive_mode_part:Labmbda(drive_mode)
+* steering:PWMSteering
+* throttle:PWMThrottle
+* tub:TubWriter
+
+> `Lambda` is a class that wraps a function into a donkey part.
 
 ### vehicle.py
 Defines `Vehicle` class.
@@ -43,7 +32,7 @@ Add a part to the vehicle.
 * inputs - channel names to get from memory, laster passed to part.run()
 * outputs - channel names to save to memory, later passed to part.run()
 
-##### start()
+##### start(rate_hz=10, max_loop_count=None)
 Start vheicle's main drive loop.
 
 ##### update_parts()
