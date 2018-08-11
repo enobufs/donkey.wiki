@@ -23,7 +23,7 @@ These are the parts used in the manage.py genereated with donkey2 template.
 * throttle:PWMThrottle
 * tub:TubWriter
 
-> `Lambda` is a class that wraps a function into a donkey part.
+> `Lambda` is a helper class that turns a function into a donkey part.
 
 ### Vehicle class (vehicle.py)
 Defines `Vehicle` class.
