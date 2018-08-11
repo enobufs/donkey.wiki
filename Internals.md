@@ -8,8 +8,8 @@
                              |+ run()      |
                              |+ shutdown() |
                              +-------------+
-
 ```
+
 These are the parts used in the manage.py genereated with donkey2 template.
 * clock:Timestamp
 * cam:PiCamera
@@ -23,7 +23,7 @@ These are the parts used in the manage.py genereated with donkey2 template.
 
 > `Lambda` is a class that wraps a function into a donkey part.
 
-### vehicle.py
+### Vehicle class (vehicle.py)
 Defines `Vehicle` class.
 #### Methods
 ##### add(part, inputs=[], outputs=[], threaded=False, run_condition=None)
