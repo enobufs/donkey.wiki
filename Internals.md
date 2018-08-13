@@ -25,6 +25,67 @@ These are the parts used in the manage.py genereated with donkey2 template.
 
 > `Lambda` is a helper class that turns a function into a donkey part.
 
+### Parts Graph
+```
+          PARTS                      CONNECTIONS                 Memory (memory.py)
+         =======                    =============               ====================
++-------------------------+
+| Timestamp               o------->+                            timstamp
++-------------------------+        |
+                                   |
++-------------------------+        |
+| PiCamera                o--------->+                          cam/image_array
++-------------------------+        | |
+                                   | |
++-------------------------+        | |
+| Joystic Controller      i<---------+                          cam/image_array
+|        or               o----------->+                        user/angle
+| Local Web Controller    o------------->+                      user/throttle
+|                         o--------------->+                    user/mode
+|                         o----------------->+                  recording: RC for TubWriter
++-------------------------+        | | | |   |
+                                   | | | |   |      
++-------------------------+        | | | |   |      
+| Lambda(pilot_condition) i<---------------+ |                  user/mode
+|                         o------------------->+                run_pilot: RC for KerasCategorical
++-------------------------+        | | | | | | |
+                                   | | | | | | |
++-------------------------+        | | | | | | |
+| KerasCategorical        i<---------+ | | | | |
+|                         o--------------------->+              pilot/angle
+|                         o----------------------->+            pilot/throttle
+|                         c<-------------------+ | |            run_condtion=run_pilot
++-------------------------+        | | | | | |   | |
+                                   | | | | | |   | |
++-------------------------+        | | | | | |   | |
+| Labmbda(drive_mode)     i<-----------+ | | |   | |            user/angle
+|                         i<-------------+ | |   | |            user/throttle
+|                         i<---------------+ |   | |            user/mode
+|                         i<---------------------+ |            pilot/angle
+|                         i<-----------------------+            pilot/throttle
+|                         o------------------------->+          angle
+|                         o--------------------------->+        throttle
++-------------------------+        | | | | | |       | |
+                                   | | | | | |       | |
++-------------------------+        | | | | | |       | |
+| PWMSteering             i<-------------------------+ |        angle
++-------------------------+        | | | | | |         |
+                                   | | | | | |         |
++-------------------------+        | | | | | |         |
+| PWMThrottle             i<---------------------------+        throttle
++-------------------------+        | | | | | |
+                                   | | | | | |
++-------------------------+        | | | | | |
+| TubWriter               i<-------+ | | | | |                  timestamp
+|                         i<---------+ | | | |                  cam/image_array
+|                         i<-----------+ | | |                  user/angle
+|                         i<-------------+ | |                  user/throttle
+|                         i<---------------+ |                  user/mode
+|                         c<-----------------+                  run_condtion=recording
++-------------------------+
+```
+> The order to add above parts to Vehcile matter. (The signal must flow down-ward)
+
 ### Vehicle class ([vehicle.py](https://github.com/enobufs/donkey/blob/2.5.1/donkeycar/vehicle.py))
 Defines `Vehicle` class.
 #### Methods
